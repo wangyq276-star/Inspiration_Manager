@@ -32,7 +32,9 @@ $g.FillPath($white, $p2)
 $g.FillRectangle($bg, 96, 184, 64, 3)
 $g.FillRectangle($bg, 96, 193, 64, 3)
 
-$bmp.Save('D:\VScode\vibeCodingProgram\assets\icon.png', [System.Drawing.Imaging.ImageFormat]::Png)
+$outDir = Join-Path $PSScriptRoot 'assets'
+if (-not (Test-Path $outDir)) { New-Item -ItemType Directory -Path $outDir | Out-Null }
+$bmp.Save((Join-Path $outDir 'icon.png'), [System.Drawing.Imaging.ImageFormat]::Png)
 $g.Dispose()
 $bmp.Dispose()
 Write-Output 'icon saved'

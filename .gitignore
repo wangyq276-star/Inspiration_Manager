@@ -1,0 +1,9 @@
+# Electron（旧版，已弃用）
+node_modules/
+dist/
+*.log
+
+# 新版 WPF
+InspirationManager/bin/
+InspirationManager/obj/
+publish/

@@ -9,6 +9,7 @@
 <body>
   <header class="topbar">
     <span class="app-title">🌱 灵感管理</span>
+    <span id="saveStatus" class="save-status" aria-live="polite"></span>
     <div class="dropdown">
       <button id="btnNew">＋ 新建</button>
       <div class="dropdown-menu" id="newMenu">
@@ -22,6 +23,13 @@
       <button id="btnHome" class="filter-active">🏠 主界面</button>
       <button id="btnBin">🗑 回收站</button>
       <button id="btnOpenDataFolder" title="打开数据文件夹">📁 数据文件夹</button>
+      <div class="dropdown">
+        <button id="btnMore" title="更多数据操作">⋯</button>
+        <div class="dropdown-menu dropdown-right" id="moreMenu">
+          <button class="dropdown-item" id="btnBackups">🗂 从备份恢复…</button>
+          <button class="dropdown-item" id="btnExport">⬇ 导出数据…</button>
+        </div>
+      </div>
     </div>
     <div class="spacer"></div>
     <input id="searchInput" class="search-input" type="text" placeholder="🔍 搜索标题或内容">
@@ -52,6 +60,12 @@
     </div>
   </header>
 
+  <div id="noticeBar" class="notice-bar" hidden>
+    <span id="noticeText"></span>
+    <button id="btnNoticeRestore">从备份恢复</button>
+    <button id="btnNoticeDismiss">知道了</button>
+  </div>
+
   <main>
     <aside class="tree-panel">
       <div id="tree"></div>
@@ -79,7 +93,7 @@
       <div class="placeholder" id="noSelection">← 从左侧选择一个条目查看详情，或新建一个</div>
       <div id="editor" hidden>
         <div class="type-badge" id="typeBadge"></div>
-        <input id="titleInput" type="text" placeholder="标题">
+        <input id="titleInput" type="text" placeholder="标题" maxlength="200">
         <textarea id="contentInput" placeholder="详细内容…"></textarea>
         <div class="field-row">
           <span class="field-label">重要程度</span>
@@ -117,6 +131,17 @@
       </div>
     </section>
   </main>
+
+  <div class="modal-backdrop" id="backupModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+      <div class="modal-head">
+        <span id="backupModalTitle">从备份恢复</span>
+        <button id="btnCloseBackup" class="icon-btn" title="关闭">✕</button>
+      </div>
+      <p class="modal-tip">恢复会用所选备份覆盖当前数据；恢复前会自动把当前数据另存一份（before-restore），万一选错还能找回。</p>
+      <div class="backup-list" id="backupList"></div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
