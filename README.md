@@ -6,8 +6,7 @@
 - 四层孵化链路：灵感 → 计划 → 方案 → 项目，可逐级或跳级派生
 - 自动保存 + 自动备份 + 回收站，误删可找回
 
-> **v0.2.0 已用 C# / WPF 重写**（原 Electron 版本保留在仓库根目录作为参考，不再维护）。
-> 新版直接读写旧版 `%APPDATA%\灵感管理\data.json`，老数据无需迁移。
+> **v0.2.0 已用 C# / WPF 重写**，直接读写 `%APPDATA%\灵感管理\data.json`，与旧版数据格式完全兼容，老数据无需迁移。
 
 ## 核心概念
 
@@ -21,6 +20,8 @@
 ## 功能特性（v0.2.0 垂直切片）
 
 - **三栏布局**：左侧导航（全部 / 按类型 / 按标签 / 回收站），中间条目卡片列表，右侧详情编辑（类型切换、面包屑、星级、标签、派生下级）
+- **每日回顾**：中间栏顶部一排可横向滑动的回顾卡片，按本地日期固定随机打乱全部未删除条目（当天顺序固定、次日自动换一批），卡片顶部按类型配浅色色块（灵感暖金 / 计划青绿 / 方案雾蓝 / 项目陶土）；点击卡片在右侧打开详情，不改 `data.json` 结构
+- **Markdown 渲染**：详情页正文支持 Markdown，正文上方「编辑 / 预览」切换（`Ctrl+P`）；预览模式渲染标题、粗体/斜体/删除线、无序/有序/任务列表、引用、代码块、行内代码、链接、表格、分隔线；列表卡片和每日回顾卡片摘要自动去掉 Markdown 标记显示纯文本；`data.json` 仍原样保存 Markdown 源码，旧数据兼容
 - **自动保存**：标题、正文停止输入 450ms 后自动落盘，切换条目 / 关闭窗口前先保存；`Ctrl+S` 手动兜底
 - **搜索与筛选**：标题 + 内容全文搜索；按类型、按标签筛选
 - **派生**：仅允许向更下一级派生（可跳级）
@@ -37,7 +38,7 @@
 
 - **C# / .NET 9 + WPF**（`InspirationManager/`）
 - **Inno Setup 6** 生成中文安装向导（`installer/installer.iss`）
-- 无第三方 NuGet 依赖，仅使用 .NET 内置的 `System.Text.Json`
+- **Markdig**（MIT）解析 Markdown，渲染为 WPF `FlowDocument`；其余仅使用 .NET 内置库（`System.Text.Json` 等）
 
 ## 项目结构
 
@@ -48,6 +49,8 @@ InspirationManager/
 ├── MainWindow.xaml / MainWindow.xaml.cs     # 主窗口：导航、列表、详情编辑、自动保存
 ├── Models/Item.cs, AppData.cs               # 数据模型（字段名与旧版 data.json 一致）
 ├── Services/Store.cs                        # 存储层：读写、校验、备份、恢复、导出
+├── Services/DailyReview.cs                  # 每日回顾：按日期种子打乱条目
+├── Services/MarkdownRenderer.cs             # Markdown → FlowDocument 渲染 & 去标记摘要
 ├── ViewModels/ItemVm.cs                     # 列表卡片视图模型
 ├── Views/BinWindow.xaml(.cs)                # 回收站
 ├── Views/BackupWindow.xaml(.cs)             # 从备份恢复
@@ -58,8 +61,6 @@ installer/
 └── ChineseSimplified.isl                    # Inno Setup 官方简体中文语言包
 build.ps1                                    # 一键发布 + 打包安装版
 ```
-
-仓库根目录下的 `main.js` / `preload.js` / `renderer/` / `package.json` 是已弃用的 Electron 旧版实现，仅供参考。
 
 ## 构建与运行
 
@@ -100,7 +101,7 @@ dotnet run
 └── backups\                     # 自动备份（data-YYYYMMDD-HHmmss.json，最多 20 份）
 ```
 
-卸载应用**不会删除数据**，重新安装后可继续使用；如需彻底清除请手动删除该文件夹。
+卸载应用时，卸载向导会弹出「同时删除用户数据」选项（默认**不勾选**）：不勾选则保留数据，重新安装后可继续使用；勾选后会一并删除 `%APPDATA%\灵感管理` 整个文件夹（含备份），并清理本应用在系统缓存与注册表中的使用痕迹（MuiCache、FeatureUsage、AppCompatFlags 条目和 `%TEMP%\.net\InspirationManager` 解压缓存），卸载后不留痕迹。静默卸载可加 `/DELETEDATA` 参数触发同样的清理。
 开发 / 自动化测试时可用环境变量 `IM_USER_DATA_DIR` 指定隔离的数据目录。
 
 ## 后续计划

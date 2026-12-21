@@ -9,15 +9,11 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-
         <TextBlock Grid.Row="0" Text="从备份恢复" FontSize="17" FontWeight="SemiBold"/>
-        <TextBlock Grid.Row="1" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,6,0,12"
-                   TextWrapping="Wrap"
+        <TextBlock Grid.Row="1" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,6,0,12" TextWrapping="Wrap"
                    Text="恢复会用所选备份覆盖当前数据；恢复前会自动把当前数据另存一份（before-restore），万一选错还能找回。"/>
-
         <ListBox x:Name="BackupList" Grid.Row="2" BorderThickness="0" Background="Transparent"
-                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                 ItemContainerStyle="{StaticResource RowItem}">
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemContainerStyle="{StaticResource RowItem}">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <DockPanel>
@@ -30,9 +26,7 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
-
-        <TextBlock x:Name="EmptyText" Grid.Row="2" Text="暂无自动备份（每天首次写入或启动时会自动生成一份）。"
-                   FontSize="13" Foreground="{StaticResource MutedBrush}"
-                   HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Visibility="Collapsed"/>
+        <TextBlock x:Name="EmptyText" Grid.Row="2" Text="暂无自动备份（每天首次写入或启动时会自动生成一份）。" FontSize="13"
+                   Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Visibility="Collapsed"/>
     </Grid>
 </Window>

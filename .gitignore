@@ -7,3 +7,6 @@ dist/
 InspirationManager/bin/
 InspirationManager/obj/
 publish/
+
+# 预览用的截屏
+.preview/

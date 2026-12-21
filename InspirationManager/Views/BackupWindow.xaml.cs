@@ -27,15 +27,8 @@ public partial class BackupWindow : Window
         if ((sender as Button)?.Tag is not string name) return;
         if (MessageBox.Show($"确定用 {name} 的备份覆盖当前数据吗？\n当前数据会另存一份 before-restore 快照，选错还能找回。",
                 "灵感管理", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
-        try
-        {
-            _store.RestoreBackup(name);
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show($"恢复失败：{ex.Message}", "灵感管理", MessageBoxButton.OK, MessageBoxImage.Warning);
-            return;
-        }
+        try { _store.RestoreBackup(name); }
+        catch (Exception ex) { MessageBox.Show($"恢复失败：{ex.Message}", "灵感管理", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
         MessageBox.Show("已从备份恢复。", "灵感管理", MessageBoxButton.OK, MessageBoxImage.Information);
         DialogResult = true;
         Close();

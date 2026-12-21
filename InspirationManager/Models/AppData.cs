@@ -2,20 +2,15 @@ using System.Text.Json.Serialization;
 
 namespace InspirationManager.Models;
 
-/// <summary>数据文件根结构：与旧版 data.json 兼容（version + items）。</summary>
 public sealed class AppData
 {
-    [JsonPropertyName("version")]
-    public int Version { get; set; } = 1;
-
-    [JsonPropertyName("items")]
-    public List<Item> Items { get; set; } = new();
+    [JsonPropertyName("version")] public int Version { get; set; } = 1;
+    [JsonPropertyName("items")] public List<Item> Items { get; set; } = new();
 }
 
-/// <summary>加载数据时返回的异常提示，交由界面显示。</summary>
 public sealed class DataNotice
 {
-    public string Kind { get; init; } = "";      // corrupt | repaired
+    public string Kind { get; init; } = "";
     public string Message { get; init; } = "";
     public string? CorruptFile { get; init; }
     public string? LatestBackup { get; init; }
